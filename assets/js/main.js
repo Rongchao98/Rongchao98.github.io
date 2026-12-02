@@ -17,17 +17,22 @@
   const newTab = (url) => (/^(https?:)?\/\//.test(url) || /\.pdf$/i.test(url) ? ' target="_blank" rel="noopener"' : '');
 
   function initTheme() {
-    const select = $('#theme-mode');
+    const button = $('#theme-mode');
     const system = window.matchMedia('(prefers-color-scheme: dark)');
     let mode = 'system';
     try { mode = localStorage.getItem('theme-mode') || 'system'; } catch (_) {}
     if (!['system', 'light', 'dark'].includes(mode)) mode = 'system';
     const apply = () => {
       document.documentElement.dataset.theme = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
-      select.value = mode;
+      const dark = document.documentElement.dataset.theme === 'dark';
+      button.innerHTML = dark
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M19.07 4.93l-1.42 1.42M6.35 17.65l-1.42 1.42"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>';
+      button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     };
-    select.addEventListener('change', () => {
-      mode = select.value;
+    button.addEventListener('click', () => {
+      mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme-mode', mode); } catch (_) {}
       apply();
     });
@@ -152,6 +157,36 @@
     });
   }
 
+  // Move one highlight between neighboring links or buttons in the same group.
+  function initGroupHover() {
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType === 'touch') return;
+      const target = e.target.closest('.vcard li, .pub-foot .btn-sm');
+      if (!target) return;
+      const group = target.closest('.vcard, .pub-foot');
+      let marker = group.querySelector(':scope > .group-hover');
+      if (!marker) {
+        marker = document.createElement('span');
+        marker.className = 'group-hover';
+        marker.setAttribute('aria-hidden', 'true');
+        group.appendChild(marker);
+      }
+      const bounds = group.getBoundingClientRect();
+      const rect = target.getBoundingClientRect();
+      marker.style.width = `${rect.width}px`;
+      marker.style.height = `${rect.height}px`;
+      marker.style.transform = `translate(${rect.left - bounds.left}px, ${rect.top - bounds.top}px)`;
+      marker.classList.add('is-visible');
+    });
+    document.addEventListener('pointerout', (e) => {
+      const group = e.target.closest('.vcard, .pub-foot');
+      if (group && !group.contains(e.relatedTarget)) {
+        const marker = group.querySelector(':scope > .group-hover');
+        if (marker) marker.classList.remove('is-visible');
+      }
+    });
+  }
+
   /* ───────── Tabs ───────── */
   function initTabs() {
     const tabs = $$('.tab[data-tab]');
@@ -257,12 +292,12 @@
     const pid = `${scope}-${esc(p.id)}`;
     return `
       <div class="pub-foot">
-        ${abs ? `<button type="button" class="btn-sm" data-panel-btn="abs" aria-expanded="false" aria-controls="abs-${pid}">Abstract</button>` : ''}
+        ${abs ? (scope === 'sel' ? `<button type="button" class="btn-sm" data-dialog-abstract="${esc(p.id)}" aria-haspopup="dialog">Abstract</button>` : `<button type="button" class="btn-sm" data-panel-btn="abs" aria-expanded="false" aria-controls="abs-${pid}">Abstract</button>`) : ''}
         <button type="button" class="btn-sm" data-panel-btn="bib" aria-expanded="false" aria-controls="bib-${pid}">BibTeX</button>
         ${p.code ? `<a class="btn-sm" href="${esc(p.code)}"${newTab(p.code)}>${icon('code')}Code</a>` : ''}
         <span class="pub-topics">${topicHTML(p)}</span>
       </div>
-      ${abs ? `<div class="pub-panel" id="abs-${pid}" data-panel-kind="abs" hidden><p>${esc(abs)}</p></div>` : ''}
+      ${abs && scope !== 'sel' ? `<div class="pub-panel" id="abs-${pid}" data-panel-kind="abs" hidden><p>${esc(abs)}</p></div>` : ''}
       <div class="pub-panel pub-bib" id="bib-${pid}" data-panel-kind="bib" hidden>
         <button type="button" class="copy-btn" data-copy>Copy</button>
         <pre>${esc(bibtexOf(p))}</pre>
@@ -271,6 +306,10 @@
 
   // One handler for every paper on the page: one panel open per paper, plus copy-to-clipboard.
   function initPubActions() {
+    const dialog = $('.abstract-dialog');
+    let opener = null;
+    $('.dialog-close', dialog).addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
     const selectText = (pre) => {
       const range = document.createRange();
       range.selectNodeContents(pre);
@@ -279,6 +318,17 @@
       sel.addRange(range);
     };
     document.addEventListener('click', (e) => {
+      const abstractButton = e.target.closest('[data-dialog-abstract]');
+      if (abstractButton) {
+        const paper = PUB_BY_ID[abstractButton.dataset.dialogAbstract];
+        if (!paper || !ABSTRACTS[paper.id]) return;
+        opener = abstractButton;
+        $('#abstract-dialog-title').textContent = paper.title;
+        $('.abstract-dialog-body', dialog).textContent = ABSTRACTS[paper.id];
+        dialog.showModal();
+        $('.dialog-close', dialog).focus();
+        return;
+      }
       const btn = e.target.closest('[data-panel-btn]');
       if (btn) {
         const paper = btn.closest('[data-paper]');
@@ -455,6 +505,7 @@
 
   initTheme();
   renderProfile();
+  initGroupHover();
   initFlashLinks();
   initTabs();
   renderNews();
