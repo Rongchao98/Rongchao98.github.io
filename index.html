@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      let mode = 'system';
+      try { mode = localStorage.getItem('theme-mode') || 'system'; } catch (_) {}
+      if (!['system', 'light', 'dark'].includes(mode)) mode = 'system';
+      document.documentElement.dataset.theme = mode === 'system' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+    })();
+  </script>
   <title>Rongchao Xu's Homepage</title>
   <meta name="description" content="Rongchao Xu, Ph.D. candidate in Computer Science at Florida State University, working on generative AI for human-centered spatiotemporal data.">
   <!-- Icons are resized from assets/img/logo.png -->
@@ -18,12 +26,21 @@
     <div class="container tabbar-inner">
       <a class="tabbar-brand" href="#about"><span class="mini-avatar" id="mini-avatar">RX</span>Rongchao Xu</a>
       <div class="tabs" role="tablist">
+        <span class="tab-hover" aria-hidden="true"></span>
         <a class="tab" href="#about" data-tab="about" role="tab">About</a>
         <a class="tab" href="#news" data-tab="news" role="tab">News</a>
         <a class="tab" href="#publications" data-tab="publications" role="tab">Publications</a>
         <a class="tab" href="#experience" data-tab="experience" role="tab">Experience</a>
         <a class="tab" href="#service" data-tab="service" role="tab">Service</a>
       </div>
+      <label class="theme-control" title="Color theme">
+        <span aria-hidden="true">◐</span>
+        <select id="theme-mode" aria-label="Color theme">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
     </div>
   </nav>
 
@@ -46,7 +63,7 @@
       <div class="panel" data-panel="about" role="tabpanel">
 
         <!-- README: plain HTML, edit freely -->
-        <article class="box readme">
+        <article class="readme">
           <!-- Plain HTML. {paper-id} placeholders (ids from data/publications.js) become links to that paper. -->
           <div class="markdown" data-paper-links>
             <p>

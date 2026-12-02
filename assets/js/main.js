@@ -16,6 +16,25 @@
   };
   const newTab = (url) => (/^(https?:)?\/\//.test(url) || /\.pdf$/i.test(url) ? ' target="_blank" rel="noopener"' : '');
 
+  function initTheme() {
+    const select = $('#theme-mode');
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let mode = 'system';
+    try { mode = localStorage.getItem('theme-mode') || 'system'; } catch (_) {}
+    if (!['system', 'light', 'dark'].includes(mode)) mode = 'system';
+    const apply = () => {
+      document.documentElement.dataset.theme = mode === 'system' ? (system.matches ? 'dark' : 'light') : mode;
+      select.value = mode;
+    };
+    select.addEventListener('change', () => {
+      mode = select.value;
+      try { localStorage.setItem('theme-mode', mode); } catch (_) {}
+      apply();
+    });
+    system.addEventListener('change', apply);
+    apply();
+  }
+
   /* ───────── Icons (16×16) ───────── */
   const STROKE = {
     mail:     '<rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1.5"/><path d="m2.25 4.25 5.75 4.5 5.75-4.5"/>',
@@ -139,6 +158,17 @@
     const panels = $$('.panel[data-panel]');
     const names = tabs.map((t) => t.dataset.tab);
     const bar = $('.tabbar');
+    const tabList = $('.tabs');
+    const hover = $('.tab-hover', tabList);
+    tabs.forEach((tab) => {
+      tab.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'touch') return;
+        hover.style.width = `${tab.offsetWidth}px`;
+        hover.style.transform = `translateX(${tab.offsetLeft}px)`;
+        hover.classList.add('is-visible');
+      });
+    });
+    tabList.addEventListener('pointerleave', () => hover.classList.remove('is-visible'));
 
     const show = (scroll) => {
       const want = location.hash.slice(1);
@@ -423,6 +453,7 @@
     $('#footer').textContent = `© ${year} ${SITE.name || ''}${SITE.updated ? ` · Last updated ${fmtDate(SITE.updated)}` : ''}`;
   }
 
+  initTheme();
   renderProfile();
   initFlashLinks();
   initTabs();
