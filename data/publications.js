@@ -30,6 +30,8 @@ window.PUBLICATIONS = [
     short: "AAAI '27", year: 2027, type: 'conference',
     tags: ['gen', 'st'],
     arxiv: '2609.20310',
+    selected: true,
+    summary: 'A behavior-conditioned framework generates human activity traces for regions without local trace data by transferring behavioral patterns from source regions and adapting them using public contextual information.',
   },
   {
     id: 'synhat',
@@ -80,7 +82,6 @@ window.PUBLICATIONS = [
     tags: ['gen', 'st'],
     doi: '10.1137/1.9781611978520.58',
     code: 'https://github.com/Rongchao98/AutoSTDiff',
-    selected: true,
     summary: 'A diffusion model for asynchronous trajectories, such as POI check-ins with irregular intervals and varying lengths, which fixed-interval generators fail to capture.',
   },
 
