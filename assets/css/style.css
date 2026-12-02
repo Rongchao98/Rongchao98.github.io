@@ -55,7 +55,6 @@ h1, h2, h3, p { margin: 0; }
   position: sticky;
   top: 0;
   z-index: 10;
-  margin-top: 24px;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -436,7 +435,6 @@ main { flex: 1; min-width: 0; }
 
 @media (max-width: 767px) {
   .container { padding: 0 16px; }
-  .tabbar { margin-top: 0; }
   .tabbar-brand { display: none; }
   .tabs { gap: 0; margin: 0 -8px; }
   .tab { padding: 0 8px; font-size: 16px; }
