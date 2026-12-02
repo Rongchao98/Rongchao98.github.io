@@ -98,13 +98,17 @@
       <!-- ───────── Publications ───────── -->
       <div class="panel" data-panel="publications" role="tabpanel">
         <div class="toolbar">
-          <input class="input" id="pub-search" type="search" placeholder="Find a publication…" aria-label="Search publications">
-          <select class="select" id="pub-type" aria-label="Type">
-            <option value="all">Type: All</option>
-            <option value="reviewed">Peer-reviewed</option>
-            <option value="preprint">Preprints</option>
+          <input class="input" id="pub-search" type="search" placeholder="Find what you are looking for…" aria-label="Search publications">
+          <select class="select" id="pub-sort" aria-label="Sort publications">
+            <option value="newest">Sort by: Newest</option>
+            <option value="oldest">Sort by: Oldest</option>
+            <option value="title-asc">Sort by: Title A–Z</option>
+            <option value="title-desc">Sort by: Title Z–A</option>
           </select>
-          <select class="select" id="pub-topic" aria-label="Topic"></select>
+          <details class="topic-filter" id="pub-topic-filter">
+            <summary class="select" id="pub-topic-label">Topics: All</summary>
+            <div class="topic-menu" role="group" aria-label="Topics (match any)"></div>
+          </details>
           <select class="select" id="pub-role" aria-label="Authorship">
             <option value="all">Authorship: All</option>
             <option value="first">First author</option>

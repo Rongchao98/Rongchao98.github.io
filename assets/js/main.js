@@ -293,15 +293,16 @@
   function renderPublist() {
     const list = $('#publist');
     const search = $('#pub-search');
-    const typeSel = $('#pub-type');
-    const topicSel = $('#pub-topic');
+    const sortSel = $('#pub-sort');
+    const topicFilter = $('#pub-topic-filter');
+    const topicMenu = $('.topic-menu', topicFilter);
+    const topicLabel = $('#pub-topic-label');
     const roleSel = $('#pub-role');
 
-    topicSel.innerHTML = '<option value="all">Topic: All</option>' +
-      Object.entries(TOPICS).map(([k, t]) => `<option value="${esc(k)}">${esc(t.label)}</option>`).join('');
+    topicMenu.innerHTML = '<p class="topic-hint">Match any selected topic</p>' +
+      Object.entries(TOPICS).map(([k, t]) => `<label><input type="checkbox" value="${esc(k)}"> ${esc(t.label)}</label>`).join('') +
+      '<button type="button" class="topic-clear">Clear topics</button>';
 
-    // Newest year first; keep file order within a year.
-    const sorted = PUBS.map((p, i) => [p, i]).sort((a, b) => (b[0].year - a[0].year) || (a[1] - b[1])).map(([p]) => p);
     const haystack = (p) => [p.title, p.venue, p.short, p.year, ABSTRACTS[p.id], ...(p.authors || [])].join(' ').toLowerCase();
 
     const item = (p) => {
@@ -321,22 +322,37 @@
 
     function update() {
       const q = search.value.trim().toLowerCase();
-      const type = typeSel.value;
-      const topic = topicSel.value;
+      const topics = $$('input:checked', topicMenu).map((input) => input.value);
+      topicLabel.textContent = topics.length ? `Topics: ${topics.length} selected` : 'Topics: All';
       const role = roleSel.value;
-      const shown = sorted.filter((p) =>
+      const shown = PUBS.filter((p) =>
         (!q || haystack(p).includes(q)) &&
-        (type === 'all' || (type === 'preprint') === (p.type === 'preprint')) &&
-        (topic === 'all' || (p.tags || []).includes(topic)) &&
+        (!topics.length || topics.some((topic) => (p.tags || []).includes(topic))) &&
         (role === 'all' || (role === 'first') === isFirst(p)));
+      shown.sort((a, b) => {
+        if (sortSel.value === 'oldest') return a.year - b.year;
+        if (sortSel.value === 'title-asc') return a.title.localeCompare(b.title);
+        if (sortSel.value === 'title-desc') return b.title.localeCompare(a.title);
+        return b.year - a.year;
+      });
 
       list.innerHTML = shown.length ? shown.map(item).join('') : '<li class="empty">No publications match.</li>';
-      const filtered = q || type !== 'all' || topic !== 'all' || role !== 'all';
+      const filtered = q || topics.length || role !== 'all';
       $('#pub-count').textContent = filtered ? `${shown.length} result${shown.length === 1 ? '' : 's'} of ${PUBS.length}` : '';
     }
 
     search.addEventListener('input', update);
-    [typeSel, topicSel, roleSel].forEach((s) => s.addEventListener('change', update));
+    [sortSel, topicMenu, roleSel].forEach((s) => s.addEventListener('change', update));
+    $('.topic-clear', topicMenu).addEventListener('click', () => {
+      $$('input:checked', topicMenu).forEach((input) => { input.checked = false; });
+      update();
+    });
+    document.addEventListener('click', (e) => {
+      if (!topicFilter.contains(e.target)) topicFilter.open = false;
+    });
+    topicFilter.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && topicFilter.open) { topicFilter.open = false; topicLabel.focus(); }
+    });
     update();
   }
 
