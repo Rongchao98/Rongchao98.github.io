@@ -17,7 +17,7 @@ assets/img/             avatar, logo (+ icon-32/180/192.png resized from logo.pn
 
 ## Common edits
 
-- **Photo**: put the image in `assets/img/` and set `avatar: 'assets/img/avatar.jpg'` in `data/site.js`. A square image works best; it is cropped to a circle.
+- **Photo**: put the image in `assets/img/` and set `avatar: 'assets/img/avatar.jpg'` in `data/site.js`. A square image works best; it is displayed as a square.
 - **Sidebar**: the lines under the name are `affiliation` in `data/site.js`; the links below are `vcard` (entries with an empty `url` are hidden).
 - **Intro text**: edit the README box in `index.html`.
 - **Add a paper**: add an entry to `data/publications.js` with an `id`, `tags`, and optionally `doi`, `arxiv` and `code`. The title links to the DOI page, or to arXiv if there is no DOI. Accepted papers use `type: 'conference'` or `'journal'` even if only an arXiv version exists yet.

@@ -101,7 +101,7 @@ h1, h2, h3, p { margin: 0; }
   width: 32px;
   height: 32px;
   flex: none;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   overflow: hidden;
@@ -166,7 +166,7 @@ main { flex: 1; min-width: 0; }
   position: relative;
   width: 180px;
   aspect-ratio: 1;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid var(--border);
   background: var(--bg-subtle);
   overflow: hidden;
