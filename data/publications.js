@@ -22,6 +22,16 @@
 window.PUBLICATIONS = [
   // ── First-author ─────────────────────────────────────
   {
+    id: 'zerohat',
+    title: 'ZeroHAT: Behavior-Conditioned Zero-Shot Human Activity Trace Generation',
+    authors: ['Rongchao Xu', 'Dahai Yu', 'Lin Jiang', 'Guang Wang'],
+    venue: 'AAAI Conference on Artificial Intelligence (AAAI)',
+    bibVenue: 'Proceedings of the AAAI Conference on Artificial Intelligence',
+    short: "AAAI '27", year: 2027, type: 'conference',
+    tags: ['gen', 'st'],
+    arxiv: '2609.20310',
+  },
+  {
     id: 'synhat',
     title: 'SynHAT: A Two-Stage Coarse-to-Fine Diffusion Framework for Synthesizing Human Activity Traces',
     authors: ['Rongchao Xu', 'Lin Jiang', 'Dahai Yu', 'Ximiao Li', 'Guang Wang'],
@@ -75,6 +85,17 @@ window.PUBLICATIONS = [
   },
 
   // ── Co-authored ──────────────────────────────────────
+  {
+    id: 'symbouq',
+    title: 'SymboUQ: Symbolic Uncertainty Quantification for Spatial Reasoning in LLMs',
+    authors: ['Dahai Yu', 'Lin Jiang', 'Rongchao Xu', 'Guang Wang'],
+    venue: 'AAAI Conference on Artificial Intelligence (AAAI)',
+    bibVenue: 'Proceedings of the AAAI Conference on Artificial Intelligence',
+    short: "AAAI '27", year: 2027, type: 'conference',
+    tags: ['uq', 'llm', 'st'],
+    arxiv: '2608.00417',
+    code: 'https://github.com/UFOdestiny/SymboUQ',
+  },
   {
     id: 'energymamba',
     title: 'EnergyMamba: An Uncertainty-Aware Graph-Enhanced Selective State Space Model for Energy Consumption Prediction',
@@ -153,14 +174,6 @@ window.PUBLICATIONS = [
 
   // ── Preprints ────────────────────────────────────────
   {
-    id: 'zerohat',
-    title: 'ZeroHAT: Behavior-Conditioned Zero-Shot Human Activity Trace Generation',
-    authors: ['Rongchao Xu', 'Dahai Yu', 'Lin Jiang', 'Guang Wang'],
-    venue: 'arXiv preprint', year: 2026, type: 'preprint',
-    tags: ['gen', 'st'],
-    arxiv: '2609.20310',
-  },
-  {
     id: 'mobidiff',
     title: 'MobiDiff: Semantic-Aware Multi-Channel Discrete Diffusion for Human Mobility Data Generation',
     authors: ['Rongchao Xu', 'Lin Jiang', 'Dahai Yu', 'Ximiao Li', 'Taichi Liu', 'Desheng Zhang', 'Yuan Tian', 'Guang Wang'],
@@ -192,14 +205,5 @@ window.PUBLICATIONS = [
     tags: ['uq', 'llm'],
     arxiv: '2608.00422',
     code: 'https://github.com/UFOdestiny/TrAC',
-  },
-  {
-    id: 'symbouq',
-    title: 'SymboUQ: Symbolic Uncertainty Quantification for Spatial Reasoning in LLMs',
-    authors: ['Dahai Yu', 'Lin Jiang', 'Rongchao Xu', 'Guang Wang'],
-    venue: 'arXiv preprint', year: 2026, type: 'preprint',
-    tags: ['uq', 'llm', 'st'],
-    arxiv: '2608.00417',
-    code: 'https://github.com/UFOdestiny/SymboUQ',
   },
 ];

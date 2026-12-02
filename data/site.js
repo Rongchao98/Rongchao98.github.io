@@ -12,7 +12,7 @@ window.SITE = {
   selfNames: ['Rongchao Xu'],
 
   // Shown in the footer as "Last updated".
-  updated: '2026-11',
+  updated: '2026-12',
 
   // Sidebar links. `icon`: mail | scholar | linkedin | github | cv | link. Entries with an empty url are hidden.
   vcard: [
@@ -39,6 +39,7 @@ window.SITE = {
   recentMonths: 6,
   recentMin: 2,
   news: [
+    { date: '2026-12', html: '{zerohat} and {symbouq} were accepted to <b>AAAI 2027</b>.' },
     { date: '2026-08', html: '{synehr}, on longitudinal EHR synthesis, was accepted to <b>CIKM 2026</b>.' },
     { date: '2026-07', html: 'My first-author paper {mbdiff}, a behavior-aware diffusion model for utility data imputation, was accepted to <b>SIAM SDM 2026</b>.' },
     { date: '2026-05', html: 'Received the <b>Dean’s Award for Doctoral Excellence</b> from Florida State University.' },
