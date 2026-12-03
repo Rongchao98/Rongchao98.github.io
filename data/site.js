@@ -85,7 +85,6 @@ window.SITE = {
     { year: 2027, venue: 'KDD',            role: 'pc', full: 'ACM SIGKDD Conference on Knowledge Discovery and Data Mining' },
     { year: 2027, venue: 'WSDM',           role: 'pc', full: 'ACM International Conference on Web Search and Data Mining' },
     { year: 2027, venue: 'WWW',            role: 'pc', full: 'The Web Conference' },
-    { year: 2027, venue: 'SpatialConnect', role: 'pc', full: 'ACM SIGSPATIAL Workshop on Spatial Intelligence for Smart and Connected Communities' },
     { year: 2026, venue: 'AAAI',           role: 'pc', full: 'AAAI Conference on Artificial Intelligence' },
     { year: 2026, venue: 'CIKM',           role: 'pc', full: 'ACM International Conference on Information and Knowledge Management' },
     { year: 2026, venue: 'SIGSPATIAL',     role: 'pc', full: 'ACM SIGSPATIAL International Conference on Advances in GIS' },
@@ -99,6 +98,7 @@ window.SITE = {
     { year: 2026, venue: 'GIScience & Remote Sensing', role: 'reviewer', full: 'GIScience & Remote Sensing' },
     { year: 2025, venue: 'KDD',            role: 'pc', full: 'ACM SIGKDD Conference on Knowledge Discovery and Data Mining' },
     { year: 2025, venue: 'WWW',            role: 'pc', full: 'The Web Conference' },
+    { year: 2025, venue: 'SpatialConnect', role: 'pc', full: 'ACM SIGSPATIAL Workshop on Spatial Intelligence for Smart and Connected Communities' },
   ],
   roles: { pc: 'Program Committee', reviewer: 'Journal Reviewer' },
 };
