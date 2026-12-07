@@ -30,6 +30,7 @@ window.PUBLICATIONS = [
     short: "AAAI '27", year: 2027, type: 'conference',
     tags: ['gen', 'st'],
     arxiv: '2609.20310',
+    code: 'https://github.com/Rongchao98/ZeroHAT',
     selected: true,
     summary: 'A behavior-conditioned framework generates human activity traces for regions without local trace data by transferring behavioral patterns from source regions and adapting them using public contextual information.',
   },
